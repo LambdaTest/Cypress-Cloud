@@ -17,19 +17,17 @@ With TestMu AI (Formerly LambdaTest), you can perform End-to-End (E2E) testing b
 
 ### Prerequisites
 
-- Node.js 12 or higher
+- Node.js 22 or higher
 - npm
-- Cypress
 - A TestMu AI (Formerly LambdaTest) account with your username and access key
 
 ### Setup
 
-Clone and install dependencies:
+Clone the repo and install the TestMu AI Cypress CLI:
 
 ```bash
-git clone https://github.com/LambdaTest/Cypress-Cloud && cd Cypress-Cloud
+git clone https://github.com/LambdaTest/Cypress-Cloud.git && cd Cypress-Cloud
 npm install -g lambdatest-cypress-cli
-lambdatest-cypress init
 ```
 
 Set your credentials as environment variables.
@@ -51,10 +49,10 @@ set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 ### Run tests
 
 ```bash
-lambdatest-cypress run
+lambdatest-cypress run --sync=true
 ```
 
-View results on your TestMu AI dashboard.
+The CLI reads `lambdatest-config.json`: Cypress 16.5.1, the specs in `cypress/e2e/examples`, on the latest Chrome and Firefox on Windows 11. `--sync=true` waits for the build and prints the result. View results on your TestMu AI dashboard.
 
 ### Local testing with TestMu AI Tunnel
 

@@ -1,6 +1,7 @@
 /* eslint-env node */
 /* eslint-disable no-console */
-const { readFileSync, writeFileSync } = require('fs')
+import { readFileSync, writeFileSync } from 'fs'
+import { globby } from 'globby'
 
 // On some CIs like Heroku CI the host assigns random PORT and
 // does not allow using default port 8080.
@@ -28,8 +29,6 @@ console.log('replacing "%s" with "%s" in all spec files', input, newUrl)
 
 
 const getSpecFilenames = () => {
-  const globby = require('globby')
-
   return globby(['cypress/integration/**/*.spec.js'])
 }
 

@@ -2,7 +2,7 @@
 
 context('Navigation', () => {
   beforeEach(() => {
-    cy.visit('https://example.cypress.io/')
+    cy.visit('https://example.cypress.io')
     cy.get('.navbar-nav').contains('Commands').click()
     cy.get('.dropdown-menu').contains('Navigation').click()
   })
@@ -39,8 +39,6 @@ context('Navigation', () => {
     // https://on.cypress.io/visit
 
     // Visit any sub-domain of your current domain
-
-    /* eslint-disable no-unused-vars */
     // Pass options to the visit
     cy.visit('https://example.cypress.io/commands/navigation', {
       timeout: 50000, // increase total time for the visit to resolve
@@ -53,6 +51,5 @@ context('Navigation', () => {
         expect(typeof contentWindow === 'object').to.be.true
       },
     })
-    /* eslint-enable no-unused-vars */
   })
 })

@@ -1,8 +1,7 @@
 /// <reference types="cypress" />
-
 context('Waiting', () => {
   beforeEach(() => {
-    cy.visit('http://example.cypress.io/commands/waiting')
+    cy.visit('https://example.cypress.io/commands/waiting')
   })
   // BE CAREFUL of adding unnecessary wait times.
   // https://on.cypress.io/best-practices#Unnecessary-Waiting

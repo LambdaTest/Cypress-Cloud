@@ -2,7 +2,7 @@
 
 context('Traversal', () => {
   beforeEach(() => {
-    cy.visit('http://example.cypress.io/commands/traversal')
+    cy.visit('https://example.cypress.io/commands/traversal')
   })
 
   it('.children() - get child DOM elements', () => {

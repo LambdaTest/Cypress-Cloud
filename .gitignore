@@ -9,3 +9,6 @@ cypress/fixtures/users.json
 .history
 .vscode
 env
+lambdatest_run.json
+.hyperexecuteignore
+he_conv.yaml

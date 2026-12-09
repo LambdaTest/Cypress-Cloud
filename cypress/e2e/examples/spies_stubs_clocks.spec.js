@@ -1,11 +1,9 @@
 /// <reference types="cypress" />
-// remove no check once Cypress.sinon is typed
-// https://github.com/cypress-io/cypress/issues/6720
 
 context('Spies, Stubs, and Clock', () => {
   it('cy.spy() - wrap a method in a spy', () => {
     // https://on.cypress.io/spy
-    cy.visit('http://example.cypress.io/commands/spies-stubs-clocks')
+    cy.visit('https://example.cypress.io/commands/spies-stubs-clocks')
 
     const obj = {
       foo () {},
@@ -19,7 +17,7 @@ context('Spies, Stubs, and Clock', () => {
   })
 
   it('cy.spy() retries until assertions pass', () => {
-    cy.visit('http://example.cypress.io/commands/spies-stubs-clocks')
+    cy.visit('https://example.cypress.io/commands/spies-stubs-clocks')
 
     const obj = {
       /**
@@ -27,7 +25,6 @@ context('Spies, Stubs, and Clock', () => {
        * @param x {any}
       */
       foo (x) {
-        /* eslint-disable-next-line no-console */
         console.log('obj.foo called with', x)
       },
     }
@@ -47,7 +44,7 @@ context('Spies, Stubs, and Clock', () => {
 
   it('cy.stub() - create a stub and/or replace a function with stub', () => {
     // https://on.cypress.io/stub
-    cy.visit('http://example.cypress.io/commands/spies-stubs-clocks')
+    cy.visit('https://example.cypress.io/commands/spies-stubs-clocks')
 
     const obj = {
       /**
@@ -56,7 +53,6 @@ context('Spies, Stubs, and Clock', () => {
        * @param b {string}
       */
       foo (a, b) {
-        // eslint-disable-next-line no-console
         console.log('a', a, 'b', b)
       },
     }
@@ -71,30 +67,33 @@ context('Spies, Stubs, and Clock', () => {
   it('cy.clock() - control time in the browser', () => {
     // https://on.cypress.io/clock
 
-    // create the date in UTC so its always the same
+    // create the date in UTC so it's always the same
     // no matter what local timezone the browser is running in
     const now = new Date(Date.UTC(2017, 2, 14)).getTime()
 
     cy.clock(now)
-    cy.visit('http://example.cypress.io/commands/spies-stubs-clocks')
+    cy.visit('https://example.cypress.io/commands/spies-stubs-clocks')
     cy.get('#clock-div').click()
+    cy.get('#clock-div')
       .should('have.text', '1489449600')
   })
 
   it('cy.tick() - move time in the browser', () => {
     // https://on.cypress.io/tick
 
-    // create the date in UTC so its always the same
+    // create the date in UTC so it's always the same
     // no matter what local timezone the browser is running in
     const now = new Date(Date.UTC(2017, 2, 14)).getTime()
 
     cy.clock(now)
-    cy.visit('http://example.cypress.io/commands/spies-stubs-clocks')
+    cy.visit('https://example.cypress.io/commands/spies-stubs-clocks')
     cy.get('#tick-div').click()
+    cy.get('#tick-div')
       .should('have.text', '1489449600')
 
     cy.tick(10000) // 10 seconds passed
     cy.get('#tick-div').click()
+    cy.get('#tick-div')
       .should('have.text', '1489449610')
   })
 
@@ -117,12 +116,10 @@ context('Spies, Stubs, and Clock', () => {
       .withArgs(Cypress.sinon.match.number).throws(new Error('Invalid name'))
 
     expect(greeter.greet('World')).to.equal('Hi')
-    // @ts-ignore
     expect(() => greeter.greet(42)).to.throw('Invalid name')
     expect(greeter.greet).to.have.been.calledTwice
 
     // non-matched calls goes the actual method
-    // @ts-ignore
     expect(greeter.greet()).to.equal('Hello, undefined!')
   })
 
@@ -160,7 +157,7 @@ context('Spies, Stubs, and Clock', () => {
     expect(spy).to.be.calledWith(Cypress.sinon.match.in([1, 2, 3]), 3)
 
     /**
-     * Returns true if the given number is event
+     * Returns true if the given number is even
      * @param {number} x
      */
     const isEven = (x) => x % 2 === 0

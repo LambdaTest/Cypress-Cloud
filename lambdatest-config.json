@@ -6,31 +6,29 @@
    "browsers": [
       {
          "browser": "Chrome",
-         "platform": "Windows 10",
+         "platform": "Windows 11",
          "versions": [
-            "latest-1"
+            "latest"
          ]
       },
       {
          "browser": "Firefox",
-         "platform": "Windows 10",
+         "platform": "Windows 11",
          "versions": [
-            "latest-1"
+            "latest"
          ]
       }
    ],
    "run_settings": {
-      "cypress_config_file": "cypress.json",
-      "build_name": "build-name",
+      "build_name": "Cypress-Cloud sample",
       "parallels": 2,
-      "specs": "./cypress/integration/examples/*.spec.js",
+      "specs": "./cypress/e2e/examples/*.spec.js",
       "ignore_files": "",
-      "feature_file_suppport": false,
       "network": false,
       "headless": false,
       "reporter_config_file": "",
       "npm_dependencies": {
-         "cypress": "9.0.0"
+         "cypress": "16.5.1"
       }
    },
    "tunnel_settings": {
