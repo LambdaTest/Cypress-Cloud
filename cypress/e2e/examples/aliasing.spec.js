@@ -2,7 +2,7 @@
 
 context('Aliasing', () => {
   beforeEach(() => {
-    cy.visit('http://example.cypress.io/commands/aliasing')
+    cy.visit('https://example.cypress.io/commands/aliasing')
   })
 
   it('.as() - alias a DOM element for later use', () => {
