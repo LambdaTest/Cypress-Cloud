@@ -10,3 +10,5 @@ cypress/fixtures/users.json
 .vscode
 env
 lambdatest_run.json
+.hyperexecuteignore
+he_conv.yaml
